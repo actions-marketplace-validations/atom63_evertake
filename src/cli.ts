@@ -308,7 +308,7 @@ async function record() {
   const viewport = look && style.format ? lookPage(look.look, style.format) : style.viewport
   // A preview is 960 px wide, or 540 for a portrait style, so it is never taller than 960 px.
   const previewWidth = viewport.width / viewport.height < 0.8 ? 540 : 960
-  const deviceScaleFactor = quick ? 1 : 2
+  const deviceScaleFactor = quick ? 1 : (config.pixelRatio ?? 2)
   const encode = quick
     ? { width: previewWidth, preset: 'veryfast', crf: 26 }
     : { width: style.width, preset: 'fast', crf: 17 }
@@ -407,7 +407,7 @@ async function record() {
     })
     try {
       const movement = movementOf(scene)
-      await Director.prepare(page, movement, pointer)
+      await Director.prepare(page, movement, pointer, clock)
       await scene.setup(page, baseUrl)
       // As sharp as the page is large in the video.
       const layout = look && lookLayout(look.look, viewport, encode.width, true, style.format)

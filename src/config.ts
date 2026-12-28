@@ -113,6 +113,11 @@ export interface DemoConfig {
    */
   gpu?: boolean
   /**
+   * The `devicePixelRatio` the page sees. Default 2; previews and drafts use 1. With 1 a heavy WebGL page draws a quarter
+   * of the pixels, for a softer canvas. Text and shapes stay as sharp.
+   */
+  pixelRatio?: 1 | 2
+  /**
    * The cursor: `arrow` (default), `system`, `dot` or `touch`, or options for its `size`, its colour, a name and
    * avatar beside it, and what a press shows (`click`: `ring`, `ripple`, `ink` or `none`).
    */
