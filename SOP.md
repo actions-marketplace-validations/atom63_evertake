@@ -196,7 +196,7 @@ where it happens, in the page:
 
 ```js
 window.evertake?.sound('thunk') // window.evertake exists only while evertake films
-window.evertake?.sound('rattle', { volume: 0.2, delay: 0.03 })
+window.evertake?.sound('rattle', { delay: 0.03 })
 ```
 
 The sound's first peak lands on the frame that shows the action, and stays on it when the scene changes. For a page you
@@ -210,11 +210,25 @@ await d.click(button)
 `await d.sound('whoosh')` in a scene plays one at that point of the script, on the next frame. `d.click()` moves the cursor
 first, so a `d.sound()` before it is heard before the press.
 
-- Built in, computed by evertake: `whoosh`, `thunk`, `metal`, `rattle`, `boot`.
+- Built in, computed by evertake, each with a level of its own:
+
+  | For | Felt: a muffled piano key | Wood: a marimba |
+  | --- | --- | --- |
+  | a small change: a panel, a tab, a card | `felt` | `wood` |
+  | the big change | `felt-big` | `wood-big` |
+  | one step of a slider or a list | `felt-step` | `wood-step` |
+  | the end of the video | `felt-end` | `wood-end` |
+
+  And effects, for something that really flies, lands or starts: `whoosh`, `thunk`, `metal`, `rattle`, `boot`.
+
+- **Use few, and quiet ones.** Take one set for a video: `felt` unless asked, `wood` for something livelier. Give a sound to
+  the three or four changes the demo is about and leave the rest silent: selecting, rows that arrive one by one, what
+  comes right before another sound. Leave `volume` out: the built-in levels already match each other and
+  can be heard on a phone, and one number for all of them does neither. A second small change can be a little higher: `{ pitch: 1.12 }`.
 - Your own, in the config: `sounds: { snap: 'snap.wav', hum: { file: 'hum.mp3', volume: 0.3 } }`. The path starts at the
   folder you run evertake in, the silence a file opens with is cut, and its first ten seconds play.
   `{ thunk: { volume: 0.3 } }` changes a built-in one's level.
-- `volume` is the peak level, up to 1 (default 0.5); `delay` is in seconds; `pitch` 1.1 plays it a little higher and
+- `volume` is the peak level, up to 1 (default: the built-in's own, 0.5 for a file); `delay` is in seconds; `pitch` 1.1 plays it a little higher and
   faster, so that three knocks in a row are not the same knock.
 - A name that doesn't exist fails the scene. Sounds on top of each other are turned down where they would clip.
 - In TypeScript, declare it once: `declare global { interface Window { evertake?: import('evertake').PageApi } }`.
